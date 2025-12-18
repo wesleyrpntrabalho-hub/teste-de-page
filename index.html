@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atinu | Saúde Integrada & Odontologia</title>
-    <meta name="description"
-        content="Clínica Atinu em Sorocaba. Especialistas em Implantes, Harmonização Facial, Lentes de Contato e Acupuntura.">
+    <meta name="description" content="Clínica Atinu em Sorocaba. Especialistas em Implantes, Harmonização Facial, Lentes de Contato e Acupuntura.">
 
     <!-- Bibliotecas -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Manrope:wght@200;300;400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Configuração Visual -->
     <script>
@@ -34,96 +30,38 @@
     </script>
 
     <style>
-        body {
-            background-color: #050505;
-            color: #F1F5F9;
-            font-family: 'Manrope', sans-serif;
-            overflow-x: hidden;
+        body { background-color: #050505; color: #F1F5F9; font-family: 'Manrope', sans-serif; overflow-x: hidden; }
+        .glass-nav { background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .gold-text { 
+            background: linear-gradient(135deg, #F9F1D8, #D4AF37, #B8860B); 
+            -webkit-background-clip: text; 
+            background-clip: text; 
+            -webkit-text-fill-color: transparent; 
         }
-
-        .glass-nav {
-            background: rgba(5, 5, 5, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .gold-text {
-            background: linear-gradient(135deg, #F9F1D8, #D4AF37, #B8860B);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
+        
         /* Cards */
-        .pro-card,
-        .treatment-card {
+        .pro-card, .treatment-card {
             transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255,255,255,0.03);
         }
-
-        .pro-card:hover,
-        .treatment-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(212, 175, 55, 0.3);
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-        }
-
-        .pro-card:hover .pro-img {
-            transform: scale(1.05);
-        }
-
+        .pro-card:hover, .treatment-card:hover { transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
+        .pro-card:hover .pro-img { transform: scale(1.05); }
+        
         /* Botões */
-        .btn-gold {
-            background: linear-gradient(90deg, #D4AF37, #B8860B);
-            color: black;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            transition: 0.3s;
-        }
+        .btn-gold { background: linear-gradient(90deg, #D4AF37, #B8860B); color: black; font-weight: 600; letter-spacing: 0.1em; transition: 0.3s; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: white; transition: 0.3s; }
+        .btn-outline:hover { border-color: #D4AF37; color: #D4AF37; }
 
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
-        }
-
-        .btn-outline {
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: white;
-            transition: 0.3s;
-        }
-
-        .btn-outline:hover {
-            border-color: #D4AF37;
-            color: #D4AF37;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
         /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #050505;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #333;
-            border-radius: 3px;
-        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
     </style>
 </head>
-
 <body>
 
     <!-- Header -->
@@ -153,17 +91,13 @@
                     Excelência e <br> <span class="gold-text italic">Precisão Suíça.</span>
                 </h1>
                 <p class="text-text-secondary text-lg mb-10 max-w-md font-light">
-                    Localizada no coração de Sorocaba, a Clínica Atinu une a alta tecnologia da odontologia digital ao
-                    cuidado humanizado da acupuntura e saúde integrada.
+                    Localizada no coração de Sorocaba, a Clínica Atinu une a alta tecnologia da odontologia digital ao cuidado humanizado da acupuntura e saúde integrada.
                 </p>
-                <a href="#diferenciais"
-                    class="btn-outline px-8 py-3 rounded-sm text-xs uppercase tracking-widest">Conheça Nossos
-                    Tratamentos</a>
+                <a href="#diferenciais" class="btn-outline px-8 py-3 rounded-sm text-xs uppercase tracking-widest">Conheça Nossos Tratamentos</a>
             </div>
             <div class="reveal active delay-200 relative h-[600px] hidden md:block">
                 <div class="absolute inset-0 border border-white/5 rounded-t-[200px] overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2000&auto=format&fit=crop"
-                        class="w-full h-full object-cover opacity-80">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80">
                     <div class="absolute inset-0 bg-gradient-to-t from-base via-transparent to-transparent"></div>
                 </div>
             </div>
@@ -176,59 +110,46 @@
             <span class="text-gold-400 text-xs tracking-widest uppercase">Nossa Filosofia</span>
             <h2 class="text-4xl font-serif mt-4 mb-8">Odontologia de Alta Performance<br>& Saúde Integral.</h2>
             <p class="text-text-secondary max-w-2xl mx-auto font-light leading-relaxed">
-                Fundada com o objetivo de oferecer tratamentos visando a excelência, utilizamos materiais de alta
-                qualidade e equipamentos de última geração. Na Clínica Atinu (em parceria com a LG Odontologia),
-                acreditamos que um sorriso saudável reflete o equilíbrio de todo o corpo.
+                Fundada com o objetivo de oferecer tratamentos visando a excelência, utilizamos materiais de alta qualidade e equipamentos de última geração. Na Clínica Atinu (em parceria com a LG Odontologia), acreditamos que um sorriso saudável reflete o equilíbrio de todo o corpo.
             </p>
         </div>
     </section>
 
     <!-- Diferenciais & Procedimentos -->
     <section id="diferenciais" class="py-24 bg-base relative overflow-hidden">
-        <div
-            class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold-400/5 rounded-full blur-[100px] opacity-20 pointer-events-none">
-        </div>
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold-400/5 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6">
             <!-- Diferenciais da Clínica -->
             <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
                 <div class="reveal">
                     <span class="text-gold-400 text-xs tracking-[0.3em] uppercase mb-4 block">Experiência Atinu</span>
-                    <h2 class="text-4xl md:text-5xl font-serif mb-8 text-white">Tecnologia a favor do <br><span
-                            class="italic text-text-secondary">seu bem-estar.</span></h2>
-
+                    <h2 class="text-4xl md:text-5xl font-serif mb-8 text-white">Tecnologia a favor do <br><span class="italic text-text-secondary">seu bem-estar.</span></h2>
+                    
                     <div class="space-y-8 mt-12">
                         <div class="flex gap-6 group">
-                            <div
-                                class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
+                            <div class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
                                 <i data-lucide="scan-face" class="w-6 h-6"></i>
                             </div>
                             <div>
                                 <h3 class="text-xl font-serif text-white mb-2">Diagnóstico Digital</h3>
-                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Utilizamos
-                                    escaneamento intraoral e fotografia digital para um planejamento preciso, eliminando
-                                    moldagens desconfortáveis.</p>
+                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Utilizamos escaneamento intraoral e fotografia digital para um planejamento preciso, eliminando moldagens desconfortáveis.</p>
                             </div>
                         </div>
                         <div class="flex gap-6 group">
-                            <div
-                                class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
+                            <div class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
                                 <i data-lucide="flower" class="w-6 h-6"></i>
                             </div>
                             <div>
                                 <h3 class="text-xl font-serif text-white mb-2">Acupuntura & Relaxamento</h3>
-                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Integramos
-                                    técnicas de acupuntura para controle da ansiedade e dor, proporcionando um
-                                    tratamento odontológico mais tranquilo.</p>
+                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Integramos técnicas de acupuntura para controle da ansiedade e dor, proporcionando um tratamento odontológico mais tranquilo.</p>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <div
-                    class="relative h-full min-h-[400px] reveal delay-200 rounded-sm overflow-hidden border border-white/5">
-                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop"
-                        class="absolute inset-0 w-full h-full object-cover opacity-60 hover:scale-105 transition duration-[2s]">
+                
+                <div class="relative h-full min-h-[400px] reveal delay-200 rounded-sm overflow-hidden border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 hover:scale-105 transition duration-[2s]">
                 </div>
             </div>
 
@@ -236,11 +157,10 @@
             <div class="reveal">
                 <div class="flex items-center justify-between mb-12 border-b border-white/10 pb-6">
                     <h3 class="text-3xl font-serif text-white">Menu de Tratamentos</h3>
-                    <span class="text-[10px] text-gold-400 uppercase tracking-widest hidden md:inline-block">Clique para
-                        saber mais</span>
+                    <span class="text-[10px] text-gold-400 uppercase tracking-widest hidden md:inline-block">Clique para saber mais</span>
                 </div>
-
-                <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <!-- Cards inseridos via JS -->
                 </div>
             </div>
@@ -263,12 +183,11 @@
     <!-- Localização -->
     <section id="localizacao" class="py-24 bg-surface border-t border-white/5 relative">
         <div class="max-w-7xl mx-auto px-6">
-            <div
-                class="grid lg:grid-cols-2 gap-0 bg-card border border-white/5 rounded-sm shadow-2xl reveal overflow-hidden">
+            <div class="grid lg:grid-cols-2 gap-0 bg-card border border-white/5 rounded-sm shadow-2xl reveal overflow-hidden">
                 <div class="p-10 lg:p-16 flex flex-col justify-center bg-base relative">
                     <span class="text-gold-400 text-xs tracking-widest uppercase mb-6 block font-bold">Visite-nos</span>
                     <h2 class="text-3xl text-white mb-10 font-serif">Atinu (LG Odontologia)</h2>
-
+                    
                     <div class="space-y-8 relative z-10">
                         <div class="flex gap-5 group">
                             <i data-lucide="map-pin" class="text-gold-400 w-5 h-5 mt-1"></i>
@@ -280,19 +199,16 @@
                         </div>
                         <div class="flex gap-5 group">
                             <i data-lucide="phone" class="text-gold-400 w-5 h-5 mt-1"></i>
-                            <div>
-                                <p class="text-white text-lg font-serif">Contato</p>
-                                <p class="text-text-muted text-sm font-light">(15) 3233-8237</p>
-                                <p class="text-text-muted text-sm font-light">(15) 99871-4117 (WhatsApp)</p>
-                            </div>
-                        </div>
+                           <div>
+                               <p class="text-white text-lg font-serif">Contato</p>
+                               <p class="text-text-muted text-sm font-light">(15) 3233-8237</p>
+                               <p class="text-text-muted text-sm font-light">(15) 99871-4117 (WhatsApp)</p>
+                           </div>
+                       </div>
                     </div>
                 </div>
                 <div class="relative h-[400px] lg:h-auto bg-[#1a1a1a] border-l border-white/5">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.9248459423985!2d-47.46467022379373!3d-23.50098955938564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5f532f1712a3d%3A0x6a053229b3506450!2sR.%20Prof.%20Toledo%2C%20530%20-%20Centro%2C%20Sorocaba%20-%20SP%2C%2018035-110!5e0!3m2!1spt-BR!2sbr"
-                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                        class="grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-700 invert-[0.9]"></iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.9248459423985!2d-47.46467022379373!3d-23.50098955938564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5f532f1712a3d%3A0x6a053229b3506450!2sR.%20Prof.%20Toledo%2C%20530%20-%20Centro%2C%20Sorocaba%20-%20SP%2C%2018035-110!5e0!3m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-700 invert-[0.9]"></iframe>
                 </div>
             </div>
         </div>
@@ -307,10 +223,8 @@
             </div>
             <form onsubmit="submitGeneralForm(event)" class="space-y-4">
                 <div class="grid md:grid-cols-2 gap-4">
-                    <input type="text" id="g-name" placeholder="Nome Completo"
-                        class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
-                    <input type="text" id="g-phone" placeholder="WhatsApp"
-                        class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
+                    <input type="text" id="g-name" placeholder="Nome Completo" class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
+                    <input type="text" id="g-phone" placeholder="WhatsApp" class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
                 </div>
                 <button class="w-full btn-gold py-4 uppercase text-xs tracking-widest mt-4">Solicitar Contato</button>
             </form>
@@ -326,25 +240,20 @@
     <div id="prof-modal" class="fixed inset-0 z-[60] hidden opacity-0 transition-opacity duration-300">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('prof-modal')"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl px-4">
-            <div class="bg-[#0f0f0f] border border-white/10 shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[90vh] relative transform transition-all duration-500 scale-95"
-                id="prof-content">
-                <button onclick="closeModal('prof-modal')"
-                    class="absolute top-4 right-4 text-white hover:text-gold-400 z-10 p-2 bg-black/50 rounded-full"><i
-                        data-lucide="x"></i></button>
+            <div class="bg-[#0f0f0f] border border-white/10 shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[90vh] relative transform transition-all duration-500 scale-95" id="prof-content">
+                <button onclick="closeModal('prof-modal')" class="absolute top-4 right-4 text-white hover:text-gold-400 z-10 p-2 bg-black/50 rounded-full"><i data-lucide="x"></i></button>
                 <div class="w-full md:w-5/12 h-64 md:h-auto relative">
                     <img id="m-img" src="" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
                     <div class="absolute bottom-6 left-6">
-                        <span id="m-specialty"
-                            class="text-gold-400 text-[10px] uppercase tracking-widest font-bold"></span>
+                        <span id="m-specialty" class="text-gold-400 text-[10px] uppercase tracking-widest font-bold"></span>
                     </div>
                 </div>
                 <div class="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center">
                     <h3 id="m-name" class="text-3xl font-serif text-white mb-2"></h3>
                     <p id="m-cro" class="text-xs text-text-muted uppercase tracking-wider mb-6"></p>
-                    <p id="m-bio" class="text-text-secondary font-light text-sm mb-8"></p>
-                    <a id="m-btn-whats" href="#" target="_blank"
-                        class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+                    <p id="m-bio" class="text-text-secondary font-light text-sm mb-8 leading-relaxed"></p>
+                    <a id="m-btn-whats" href="#" target="_blank" class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest flex items-center justify-center gap-2">
                         <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
                     </a>
                 </div>
@@ -356,34 +265,27 @@
     <div id="treat-modal" class="fixed inset-0 z-[60] hidden opacity-0 transition-opacity duration-300">
         <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal('treat-modal')"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4">
-            <div class="bg-card border border-gold-400/20 shadow-[0_0_50px_rgba(212,175,55,0.1)] rounded-sm p-8 md:p-12 relative transform transition-all duration-500 scale-95"
-                id="treat-content">
-                <button onclick="closeModal('treat-modal')"
-                    class="absolute top-4 right-4 text-text-muted hover:text-white transition"><i
-                        data-lucide="x"></i></button>
-
+            <div class="bg-card border border-gold-400/20 shadow-[0_0_50px_rgba(212,175,55,0.1)] rounded-sm p-8 md:p-12 relative transform transition-all duration-500 scale-95" id="treat-content">
+                <button onclick="closeModal('treat-modal')" class="absolute top-4 right-4 text-text-muted hover:text-white transition"><i data-lucide="x"></i></button>
+                
                 <div class="mb-8">
-                    <span
-                        class="text-gold-400 text-xs uppercase tracking-[0.2em] font-bold block mb-2">Procedimento</span>
+                    <span class="text-gold-400 text-xs uppercase tracking-[0.2em] font-bold block mb-2">Procedimento</span>
                     <h3 id="t-title" class="text-3xl md:text-4xl font-serif text-white"></h3>
                 </div>
 
                 <div class="space-y-6 text-text-secondary font-light leading-relaxed">
                     <div>
-                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="info"
-                                class="w-4 h-4 text-gold-400"></i> Como funciona</h4>
+                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-gold-400"></i> Como funciona</h4>
                         <p id="t-desc" class="text-sm"></p>
                     </div>
                     <div>
-                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="check-circle"
-                                class="w-4 h-4 text-gold-400"></i> Benefícios</h4>
+                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i> Benefícios</h4>
                         <ul id="t-benefits" class="text-sm space-y-2 list-disc pl-5 marker:text-gold-400"></ul>
                     </div>
                 </div>
 
                 <div class="mt-10 pt-6 border-t border-white/10">
-                    <a id="t-btn-schedule" href="#contato" onclick="closeModal('treat-modal')"
-                        class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest block">
+                    <a id="t-btn-schedule" href="#contato" onclick="closeModal('treat-modal')" class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest block">
                         Agendar Avaliação para este Procedimento
                     </a>
                 </div>
@@ -395,7 +297,7 @@
         lucide.createIcons();
 
         // ----------------------------------------------------
-        // DADOS REAIS DE TRATAMENTOS (Baseado na busca)
+        // DADOS REAIS DE TRATAMENTOS
         // ----------------------------------------------------
         const treatmentData = [
             {
@@ -473,43 +375,43 @@
         ];
 
         // ----------------------------------------------------
-        // DADOS DOS PROFISSIONAIS (Genérico Realista)
+        // DADOS DOS PROFISSIONAIS (Incluso Dra. Isabela)
         // ----------------------------------------------------
         const teamData = [
             {
                 id: 1,
-                name: "Dr. Eduardo Martins",
-                specialty: "Implantodontia & Reabilitação",
-                cro: "CRO-SP Especialista",
-                image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-                bio: "Diretor clínico com vasta experiência em reabilitações orais complexas e cirurgia guiada. Foca na devolução da função mastigatória com estética impecável.",
+                name: "Dra. Isabela",
+                specialty: "Clínica Geral",
+                cro: "CRO-SP (Recém-Graduada)",
+                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=800&auto=format&fit=crop",
+                bio: "Nossa mais nova integrante, a Dra. Isabela traz para a Atinu a energia e a atualização técnica de quem acaba de se formar. Com dedicação total e um olhar cuidadoso, ela é responsável pelo atendimento clínico essencial: limpezas detalhadas, restaurações e check-ups preventivos. Seu foco é oferecer um atendimento leve, sem pressa e acolhedor, garantindo que o básico seja feito com excelência.",
                 whatsapp: "5515998714117"
             },
             {
                 id: 2,
-                name: "Dra. Equipe Atinu",
-                specialty: "Harmonização & Estética",
-                cro: "Equipe Multidisciplinar",
-                image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-                bio: "Nossa equipe de estética é dedicada a criar sorrisos que combinam com sua personalidade, utilizando o que há de mais moderno em lentes de contato e harmonização.",
+                name: "Dr. Eduardo Martins",
+                specialty: "Implantodontia & Reabilitação",
+                cro: "CRO-SP Especialista",
+                image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
+                bio: "Diretor clínico com vasta experiência em reabilitações orais complexas e cirurgia guiada. Foca na devolução da função mastigatória com estética impecável, utilizando tecnologia de ponta.",
                 whatsapp: "5515998714117"
             },
             {
                 id: 3,
+                name: "Dra. Equipe Atinu",
+                specialty: "Harmonização & Estética",
+                cro: "Equipe Multidisciplinar",
+                image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+                bio: "Nossa equipe de estética é dedicada a criar sorrisos que combinam com sua personalidade, utilizando o que há de mais moderno em lentes de contato e harmonização orofacial.",
+                whatsapp: "5515998714117"
+            },
+            {
+                id: 4,
                 name: "Especialista em Acupuntura",
                 specialty: "Saúde Integrativa",
                 cro: "Terapeuta",
                 image: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop",
                 bio: "Responsável por integrar o bem-estar sistêmico ao tratamento odontológico, tratando dores orofaciais e ansiedade através da medicina tradicional chinesa.",
-                whatsapp: "5515998714117"
-            },
-            {
-                id: 4,
-                name: "Dra. Clínica Geral",
-                specialty: "Prevenção & Check-up",
-                cro: "Equipe Atinu",
-                image: "https://images.unsplash.com/photo-1559839734-2b71ea86b48e?q=80&w=800&auto=format&fit=crop",
-                bio: "Focada na manutenção da saúde bucal a longo prazo, realizando diagnósticos precoces e tratamentos preventivos para toda a família.",
                 whatsapp: "5515998714117"
             }
         ];
@@ -517,7 +419,7 @@
         // ----------------------------------------------------
         // RENDERIZAÇÃO
         // ----------------------------------------------------
-
+        
         // 1. Grid de Tratamentos
         const treatGrid = document.getElementById('treatments-grid');
         treatmentData.forEach(item => {
@@ -562,7 +464,7 @@
         // ----------------------------------------------------
         // MODAIS
         // ----------------------------------------------------
-
+        
         // Modal Profissional
         function openProfModal(id) {
             const pro = teamData.find(p => p.id === id);
@@ -583,7 +485,7 @@
             if (!t) return;
             document.getElementById('t-title').innerText = t.title;
             document.getElementById('t-desc').innerText = t.desc;
-
+            
             const ul = document.getElementById('t-benefits');
             ul.innerHTML = '';
             t.benefits.forEach(b => {
@@ -591,7 +493,7 @@
                 li.innerText = b;
                 ul.appendChild(li);
             });
-
+            
             openModal('treat-modal', 'treat-content');
         }
 
@@ -611,13 +513,13 @@
         function closeModal(modalId) {
             const modal = document.getElementById(modalId);
             const content = modal.querySelector('div[id$="-content"]'); // Tenta achar o container interno
-
+            
             modal.classList.add('opacity-0');
-            if (content) {
+            if(content) {
                 content.classList.remove('scale-100');
                 content.classList.add('scale-95');
             }
-
+            
             setTimeout(() => {
                 modal.classList.add('hidden');
                 document.body.style.overflow = '';
@@ -635,13 +537,12 @@
 
         // Reveal Animation
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+        
         setTimeout(() => lucide.createIcons(), 100);
 
     </script>
 </body>
-
 </html>
