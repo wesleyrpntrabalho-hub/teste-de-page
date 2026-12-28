@@ -39,29 +39,53 @@
     .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .toast{position:fixed;bottom:24px;right:24px;z-index:100;background:#222230;border:1px solid var(--line);padding:13px 17px;border-radius:12px;box-shadow:0 15px 40px #0008}
     .mobile-top{display:none}
+    .sidebar,.main-area{transition:width .25s ease,margin-left .25s ease}
+    .content-wrap{width:100%;min-width:0}
+    .main-area{min-width:0;overflow-x:hidden}
+    .sidebar-collapse{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;color:#a5a5b4}
+    .sidebar-collapse:hover{background:rgba(255,255,255,.07);color:white}
+    @media(min-width:801px){
+      body.sidebar-collapsed .sidebar{width:76px;padding-left:12px;padding-right:12px}
+      body.sidebar-collapsed .main-area{margin-left:76px}
+      body.sidebar-collapsed .sidebar-brand-copy,
+      body.sidebar-collapsed .sidebar-section-label,
+      body.sidebar-collapsed .sidebar-footer{display:none}
+      body.sidebar-collapsed .sidebar .nav-item{justify-content:center;gap:0;padding-left:0;padding-right:0;font-size:0}
+      body.sidebar-collapsed .sidebar .nav-item i{width:20px;height:20px}
+      body.sidebar-collapsed .sidebar .nav-item span{display:none}
+      body.sidebar-collapsed .sidebar .nav-item.active{box-shadow:inset 0 0 0 1px #a78bfa}
+      body.sidebar-collapsed .sidebar .brand-row{justify-content:center;padding-left:0;padding-right:0}
+      body.sidebar-collapsed .sidebar-collapse{position:absolute;top:28px;right:6px;width:26px;height:26px;background:#151520}
+      body.sidebar-collapsed .sidebar-collapse i{transform:rotate(180deg)}
+    }
+    @media(max-width:1100px){.content-wrap{padding-left:28px;padding-right:28px}}
     @media(max-width:800px){.sidebar{position:fixed;z-index:50;left:-280px;top:0;bottom:0;width:260px;transition:left .25s}.sidebar.open{left:0}.mobile-top{display:flex}.main-area{margin-left:0!important}.content-wrap{padding:22px 16px!important}.desktop-brand{display:none}}
+    @media(max-width:480px){.content-wrap{padding:18px 12px!important}.panel{border-radius:14px}.toast{left:12px;right:12px;bottom:12px}}
   </style>
 </head>
 <body>
 <div class="min-h-screen">
   <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 w-[252px] px-5 py-6 flex flex-col">
-    <div class="flex items-center gap-3 px-2 mb-10">
-      <div class="w-10 h-10 rounded-xl bg-violet-400/15 flex items-center justify-center text-violet-300"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
-      <div><div class="brand text-xl font-bold tracking-tight">frame<span class="text-violet-300">.</span></div><div class="text-[10px] text-zinc-500 tracking-[.18em] uppercase">Críticas & avaliações</div></div>
+    <div class="brand-row flex items-center justify-between gap-3 px-2 mb-10">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-violet-400/15 flex items-center justify-center text-violet-300"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
+        <div class="sidebar-brand-copy min-w-0"><div class="brand text-xl font-bold tracking-tight">frame<span class="text-violet-300">.</span></div><div class="text-[10px] text-zinc-500 tracking-[.18em] uppercase whitespace-nowrap">Críticas & avaliações</div></div>
+      </div>
+      <button id="sidebar-collapse" class="sidebar-collapse shrink-0" aria-label="Recolher menu lateral" title="Recolher menu"><i data-lucide="panel-left-close" class="w-4 h-4"></i></button>
     </div>
-    <div class="text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mb-3">Menu principal</div>
+    <div class="sidebar-section-label text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mb-3">Menu principal</div>
     <nav class="space-y-1">
       <button class="nav-item active" data-view="form"><i data-lucide="pen-line" class="w-4 h-4"></i> Nova crítica</button>
       <button class="nav-item" data-view="library"><i data-lucide="library" class="w-4 h-4"></i> Biblioteca <span id="total-count" class="ml-auto text-xs text-zinc-500">0</span></button>
     </nav>
-    <div class="text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mt-9 mb-3">Categorias</div>
+    <div class="sidebar-section-label text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mt-9 mb-3">Categorias</div>
     <nav class="space-y-1">
       <button class="nav-item" data-category="Filmes"><i data-lucide="film" class="w-4 h-4"></i> Filmes</button>
       <button class="nav-item" data-category="Séries"><i data-lucide="tv" class="w-4 h-4"></i> Séries</button>
       <button class="nav-item" data-category="Jogos"><i data-lucide="gamepad-2" class="w-4 h-4"></i> Jogos</button>
       <button class="nav-item" data-category="Notícias"><i data-lucide="newspaper" class="w-4 h-4"></i> Notícias</button>
     </nav>
-    <div class="mt-auto panel p-4">
+    <div class="sidebar-footer mt-auto panel p-4">
       <div class="flex items-center gap-2 text-violet-300 mb-2"><i data-lucide="bookmark" class="w-4 h-4"></i><span class="text-xs font-bold">Seu espaço cultural</span></div>
       <p class="text-xs text-zinc-500 leading-relaxed">Registre o que assistiu, jogou e leu. Suas opiniões em um só lugar.</p>
     </div>
@@ -181,6 +205,13 @@
   $('search').addEventListener('input',renderLibrary);$('sort').addEventListener('change',renderLibrary);
   $('close-detail').addEventListener('click',closeDetail);$('detail-modal').addEventListener('click',e=>{if(e.target===$('detail-modal'))closeDetail()});
   $('menu-toggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  $('sidebar-collapse').addEventListener('click',()=>{
+    const collapsed=document.body.classList.toggle('sidebar-collapsed');
+    $('sidebar-collapse').setAttribute('aria-label',collapsed?'Expandir menu lateral':'Recolher menu lateral');
+    $('sidebar-collapse').title=collapsed?'Expandir menu':'Recolher menu';
+    $('sidebar-collapse').innerHTML='<i data-lucide="'+(collapsed?'panel-left-open':'panel-left-close')+'" class="w-4 h-4"></i>';
+    lucide.createIcons();
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
   drawStars();updateCount();lucide.createIcons();
 </script>
