@@ -1,548 +1,188 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atinu | Saúde Integrada & Odontologia</title>
-    <meta name="description" content="Clínica Atinu em Sorocaba. Especialistas em Implantes, Harmonização Facial, Lentes de Contato e Acupuntura.">
-
-    <!-- Bibliotecas -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Configuração Visual -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#050505', surface: '#0A0A0A', card: '#121212',
-                        gold: { 400: '#D4AF37', 500: '#B8860B', light: '#F9F1D8' },
-                        text: { primary: '#F1F5F9', secondary: '#A1A1AA', muted: '#52525B' }
-                    },
-                    fontFamily: { sans: ['Manrope', 'sans-serif'], serif: ['Cormorant Garamond', 'serif'] },
-                    backgroundImage: { 'gradient-luxury': 'radial-gradient(circle at top center, #1a1a1a 0%, #050505 100%)' },
-                    boxShadow: { 'glow': '0 0 40px -10px rgba(212, 175, 55, 0.25)' }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { background-color: #050505; color: #F1F5F9; font-family: 'Manrope', sans-serif; overflow-x: hidden; }
-        .glass-nav { background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .gold-text { 
-            background: linear-gradient(135deg, #F9F1D8, #D4AF37, #B8860B); 
-            -webkit-background-clip: text; 
-            background-clip: text; 
-            -webkit-text-fill-color: transparent; 
-        }
-        
-        /* Cards */
-        .pro-card, .treatment-card {
-            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
-            border: 1px solid rgba(255,255,255,0.03);
-        }
-        .pro-card:hover, .treatment-card:hover { transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.3); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
-        .pro-card:hover .pro-img { transform: scale(1.05); }
-        
-        /* Botões */
-        .btn-gold { background: linear-gradient(90deg, #D4AF37, #B8860B); color: black; font-weight: 600; letter-spacing: 0.1em; transition: 0.3s; }
-        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
-        .btn-outline { border: 1px solid rgba(255,255,255,0.2); color: white; transition: 0.3s; }
-        .btn-outline:hover { border-color: #D4AF37; color: #D4AF37; }
-
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b10">
+  <title>Frame — Críticas & Avaliações</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0b10;--panel:#12121a;--line:rgba(255,255,255,.08);--muted:#8b8b9b;--accent:#a78bfa}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f4f4f7;font-family:'DM Sans',sans-serif}
+    h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+    .sidebar{background:rgba(15,15,22,.96);border-right:1px solid var(--line)}
+    .nav-item{display:flex;align-items:center;gap:13px;width:100%;padding:12px 14px;border-radius:12px;color:#a5a5b4;font-size:14px;transition:.2s;text-align:left}
+    .nav-item:hover,.nav-item.active{background:rgba(167,139,250,.12);color:#c4b5fd}
+    .nav-item.active{box-shadow:inset 2px 0 #a78bfa}
+    .panel{background:linear-gradient(145deg,rgba(24,24,35,.96),rgba(17,17,25,.96));border:1px solid var(--line);border-radius:18px}
+    .field{width:100%;background:#0c0c13;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:12px 14px;color:#f4f4f7;outline:none;transition:.2s}
+    .field:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(167,139,250,.1)}
+    .field::placeholder{color:#656575}
+    .label{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#a5a5b4;margin-bottom:8px}
+    .btn-primary{background:#a78bfa;color:#171322;border-radius:11px;padding:12px 18px;font-weight:700;transition:.2s}
+    .btn-primary:hover{background:#c4b5fd;transform:translateY(-1px)}
+    .btn-quiet{border:1px solid var(--line);border-radius:11px;padding:11px 15px;color:#c5c5d0;transition:.2s}
+    .btn-quiet:hover{background:rgba(255,255,255,.06);color:white}
+    .star{color:#4b4b5a;cursor:pointer;transition:transform .15s,color .15s}
+    .star.on{color:#f5c451}.star:hover{transform:scale(1.13)}
+    .poster{background:linear-gradient(145deg,#27233a,#171721);aspect-ratio:2/3;overflow:hidden}
+    .poster img{width:100%;height:100%;object-fit:cover}
+    .card-item{border:1px solid var(--line);background:#14141d;border-radius:15px;overflow:hidden;transition:.25s}
+    .card-item:hover{border-color:rgba(167,139,250,.4);transform:translateY(-3px)}
+    .tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:7px;background:rgba(167,139,250,.13);color:#c4b5fd}
+    .hidden-view{display:none!important}
+    .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:13px;background:#08080c}
+    .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .toast{position:fixed;bottom:24px;right:24px;z-index:100;background:#222230;border:1px solid var(--line);padding:13px 17px;border-radius:12px;box-shadow:0 15px 40px #0008}
+    .mobile-top{display:none}
+    @media(max-width:800px){.sidebar{position:fixed;z-index:50;left:-280px;top:0;bottom:0;width:260px;transition:left .25s}.sidebar.open{left:0}.mobile-top{display:flex}.main-area{margin-left:0!important}.content-wrap{padding:22px 16px!important}.desktop-brand{display:none}}
+  </style>
 </head>
 <body>
+<div class="min-h-screen">
+  <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 w-[252px] px-5 py-6 flex flex-col">
+    <div class="flex items-center gap-3 px-2 mb-10">
+      <div class="w-10 h-10 rounded-xl bg-violet-400/15 flex items-center justify-center text-violet-300"><i data-lucide="clapperboard" class="w-5 h-5"></i></div>
+      <div><div class="brand text-xl font-bold tracking-tight">frame<span class="text-violet-300">.</span></div><div class="text-[10px] text-zinc-500 tracking-[.18em] uppercase">Críticas & avaliações</div></div>
+    </div>
+    <div class="text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mb-3">Menu principal</div>
+    <nav class="space-y-1">
+      <button class="nav-item active" data-view="form"><i data-lucide="pen-line" class="w-4 h-4"></i> Nova crítica</button>
+      <button class="nav-item" data-view="library"><i data-lucide="library" class="w-4 h-4"></i> Biblioteca <span id="total-count" class="ml-auto text-xs text-zinc-500">0</span></button>
+    </nav>
+    <div class="text-[10px] uppercase tracking-[.18em] text-zinc-600 font-bold px-3 mt-9 mb-3">Categorias</div>
+    <nav class="space-y-1">
+      <button class="nav-item" data-category="Filmes"><i data-lucide="film" class="w-4 h-4"></i> Filmes</button>
+      <button class="nav-item" data-category="Séries"><i data-lucide="tv" class="w-4 h-4"></i> Séries</button>
+      <button class="nav-item" data-category="Jogos"><i data-lucide="gamepad-2" class="w-4 h-4"></i> Jogos</button>
+      <button class="nav-item" data-category="Notícias"><i data-lucide="newspaper" class="w-4 h-4"></i> Notícias</button>
+    </nav>
+    <div class="mt-auto panel p-4">
+      <div class="flex items-center gap-2 text-violet-300 mb-2"><i data-lucide="bookmark" class="w-4 h-4"></i><span class="text-xs font-bold">Seu espaço cultural</span></div>
+      <p class="text-xs text-zinc-500 leading-relaxed">Registre o que assistiu, jogou e leu. Suas opiniões em um só lugar.</p>
+    </div>
+    <div class="text-[10px] text-zinc-700 px-2 mt-5">FRAME • SEU ACERVO PESSOAL</div>
+  </aside>
 
-    <!-- Header -->
-    <header class="fixed top-0 w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
-            <div class="leading-tight">
-                <span class="text-3xl font-serif tracking-widest text-white">ATINU</span>
-                <span class="block text-[8px] uppercase tracking-[0.4em] text-gold-400">Clínica Integrada</span>
-            </div>
-            <nav class="hidden md:flex gap-10 text-xs uppercase tracking-widest text-text-secondary">
-                <a href="#sobre" class="hover:text-gold-400 transition">A Clínica</a>
-                <a href="#diferenciais" class="hover:text-gold-400 transition">Tratamentos</a>
-                <a href="#equipe" class="hover:text-gold-400 transition text-white">Profissionais</a>
-                <a href="#localizacao" class="hover:text-gold-400 transition">Localização</a>
-            </nav>
-            <a href="#contato" class="hidden md:block btn-gold px-6 py-2 text-[10px] uppercase rounded-sm">Agendar</a>
-        </div>
+  <main class="main-area ml-[252px] min-h-screen">
+    <header class="mobile-top sticky top-0 z-30 items-center gap-3 px-4 py-3 bg-[#0b0b10]/95 border-b border-white/10">
+      <button id="menu-toggle" class="btn-quiet !p-2" aria-label="Abrir menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <span class="brand font-bold text-lg">frame<span class="text-violet-300">.</span></span>
     </header>
-
-    <!-- Hero -->
-    <section class="min-h-screen flex items-center relative pt-20">
-        <div class="absolute inset-0 bg-gradient-luxury z-0"></div>
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
-            <div class="reveal active">
-                <span class="text-gold-400 text-xs tracking-[0.3em] uppercase mb-4 block">Bem-vindo à Atinu</span>
-                <h1 class="text-5xl md:text-7xl font-serif leading-[1.1] mb-8">
-                    Excelência e <br> <span class="gold-text italic">Precisão Suíça.</span>
-                </h1>
-                <p class="text-text-secondary text-lg mb-10 max-w-md font-light">
-                    Localizada no coração de Sorocaba, a Clínica Atinu une a alta tecnologia da odontologia digital ao cuidado humanizado da acupuntura e saúde integrada.
-                </p>
-                <a href="#diferenciais" class="btn-outline px-8 py-3 rounded-sm text-xs uppercase tracking-widest">Conheça Nossos Tratamentos</a>
-            </div>
-            <div class="reveal active delay-200 relative h-[600px] hidden md:block">
-                <div class="absolute inset-0 border border-white/5 rounded-t-[200px] overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80">
-                    <div class="absolute inset-0 bg-gradient-to-t from-base via-transparent to-transparent"></div>
-                </div>
-            </div>
+    <div class="content-wrap max-w-[1400px] mx-auto px-10 py-9">
+      <section id="form-view">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div><div class="text-xs uppercase tracking-[.2em] text-violet-300 font-bold mb-2">Seu olhar, sua opinião</div><h1 class="text-3xl md:text-4xl font-bold tracking-tight">Registrar uma crítica</h1><p class="text-zinc-500 mt-2 text-sm">Compartilhe sua experiência com filmes, séries, jogos e notícias.</p></div>
+          <div class="text-xs text-zinc-600 flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4"></i> Salvo neste navegador</div>
         </div>
-    </section>
-
-    <!-- Sobre -->
-    <section id="sobre" class="py-24 bg-surface relative border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-6 text-center reveal">
-            <span class="text-gold-400 text-xs tracking-widest uppercase">Nossa Filosofia</span>
-            <h2 class="text-4xl font-serif mt-4 mb-8">Odontologia de Alta Performance<br>& Saúde Integral.</h2>
-            <p class="text-text-secondary max-w-2xl mx-auto font-light leading-relaxed">
-                Fundada com o objetivo de oferecer tratamentos visando a excelência, utilizamos materiais de alta qualidade e equipamentos de última geração. Na Clínica Atinu (em parceria com a LG Odontologia), acreditamos que um sorriso saudável reflete o equilíbrio de todo o corpo.
-            </p>
-        </div>
-    </section>
-
-    <!-- Diferenciais & Procedimentos -->
-    <section id="diferenciais" class="py-24 bg-base relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-gold-400/5 rounded-full blur-[100px] opacity-20 pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-6">
-            <!-- Diferenciais da Clínica -->
-            <div class="grid lg:grid-cols-2 gap-16 items-start mb-24">
-                <div class="reveal">
-                    <span class="text-gold-400 text-xs tracking-[0.3em] uppercase mb-4 block">Experiência Atinu</span>
-                    <h2 class="text-4xl md:text-5xl font-serif mb-8 text-white">Tecnologia a favor do <br><span class="italic text-text-secondary">seu bem-estar.</span></h2>
-                    
-                    <div class="space-y-8 mt-12">
-                        <div class="flex gap-6 group">
-                            <div class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
-                                <i data-lucide="scan-face" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xl font-serif text-white mb-2">Diagnóstico Digital</h3>
-                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Utilizamos escaneamento intraoral e fotografia digital para um planejamento preciso, eliminando moldagens desconfortáveis.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-6 group">
-                            <div class="w-12 h-12 rounded-sm bg-card border border-white/10 flex items-center justify-center text-gold-400 shadow-lg">
-                                <i data-lucide="flower" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-xl font-serif text-white mb-2">Acupuntura & Relaxamento</h3>
-                                <p class="text-text-secondary text-sm font-light leading-relaxed max-w-sm">Integramos técnicas de acupuntura para controle da ansiedade e dor, proporcionando um tratamento odontológico mais tranquilo.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative h-full min-h-[400px] reveal delay-200 rounded-sm overflow-hidden border border-white/5">
-                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-60 hover:scale-105 transition duration-[2s]">
-                </div>
+        <form id="review-form" class="space-y-6">
+          <input type="hidden" id="edit-id">
+          <div class="panel p-5 md:p-7">
+            <div class="flex items-center gap-2 mb-6"><span class="w-7 h-7 rounded-lg bg-violet-400/15 text-violet-300 flex items-center justify-center text-xs font-bold">01</span><h2 class="font-semibold text-lg">Sobre o conteúdo</h2></div>
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="md:col-span-2"><label class="label" for="title">Nome do filme, série, jogo ou notícia *</label><input class="field" id="title" required maxlength="120" placeholder="Ex.: Interestelar, The Last of Us, Arcane..."></div>
+              <div><label class="label" for="category">Categoria *</label><select class="field" id="category" required><option value="Filmes">Filme</option><option value="Séries">Série</option><option value="Jogos">Jogo</option><option value="Notícias">Notícia</option></select></div>
+              <div><label class="label" for="year">Ano de lançamento/publicação</label><input class="field" id="year" type="number" min="1888" max="2100" placeholder="Ex.: 2025"></div>
+              <div class="md:col-span-2"><label class="label" for="synopsis">Sinopse</label><textarea class="field min-h-[105px] resize-y" id="synopsis" maxlength="1200" placeholder="Do que se trata? Conte um pouco sobre a história ou o assunto..."></textarea></div>
+              <div class="md:col-span-2"><label class="label" for="poster">Link da capa ou imagem (opcional)</label><input class="field" id="poster" type="url" placeholder="https://..."><p class="text-[11px] text-zinc-600 mt-2">Cole o endereço de uma imagem para ilustrar o item na biblioteca.</p></div>
             </div>
+          </div>
+          <div class="panel p-5 md:p-7">
+            <div class="flex items-center gap-2 mb-6"><span class="w-7 h-7 rounded-lg bg-violet-400/15 text-violet-300 flex items-center justify-center text-xs font-bold">02</span><h2 class="font-semibold text-lg">Trailer ou vídeo</h2></div>
+            <label class="label" for="youtube">Link do YouTube</label><input class="field" id="youtube" type="url" placeholder="https://www.youtube.com/watch?v=...">
+            <div id="video-preview" class="hidden-view mt-4"><div class="text-[11px] text-zinc-500 mb-2">PRÉ-VISUALIZAÇÃO</div><div class="video-wrap"><iframe id="preview-frame" title="Prévia do trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+            <p class="text-[11px] text-zinc-600 mt-2">O vídeo será incorporado à sua crítica e poderá ser assistido sem sair do site.</p>
+          </div>
+          <div class="panel p-5 md:p-7">
+            <div class="flex items-center gap-2 mb-6"><span class="w-7 h-7 rounded-lg bg-violet-400/15 text-violet-300 flex items-center justify-center text-xs font-bold">03</span><h2 class="font-semibold text-lg">Sua avaliação</h2></div>
+            <div class="mb-6"><label class="label">Sua nota *</label><div class="flex items-center gap-2"><div id="rating-stars" class="flex items-center gap-1" role="radiogroup" aria-label="Nota de 1 a 5"></div><span id="rating-label" class="text-sm text-zinc-500 ml-3">Selecione de 1 a 5</span></div><input id="rating" type="hidden" value="0"></div>
+            <div><label class="label" for="critique">Sua crítica *</label><textarea class="field min-h-[190px] resize-y" id="critique" required maxlength="8000" placeholder="O que você achou? Fale sobre roteiro, atuação, gráficos, jogabilidade, direção, pontos positivos e negativos..."></textarea><div class="flex justify-between mt-2 text-[11px] text-zinc-600"><span>Sua opinião é o que importa.</span><span id="char-count">0 / 8000</span></div></div>
+            <div class="flex flex-wrap justify-end gap-3 mt-7"><button type="button" id="clear-form" class="btn-quiet">Limpar</button><button type="submit" class="btn-primary flex items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i><span id="save-label">Salvar crítica</span></button></div>
+          </div>
+        </form>
+      </section>
 
-            <!-- GRID DE TRATAMENTOS (Lado a Lado) -->
-            <div class="reveal">
-                <div class="flex items-center justify-between mb-12 border-b border-white/10 pb-6">
-                    <h3 class="text-3xl font-serif text-white">Menu de Tratamentos</h3>
-                    <span class="text-[10px] text-gold-400 uppercase tracking-widest hidden md:inline-block">Clique para saber mais</span>
-                </div>
-                
-                <div id="treatments-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Cards inseridos via JS -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EQUIPE -->
-    <section id="equipe" class="py-32 relative border-t border-white/5">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="mb-16 reveal">
-                <h2 class="text-4xl md:text-5xl font-serif">Corpo Clínico</h2>
-                <div class="w-20 h-[1px] bg-gold-400 mt-6"></div>
-            </div>
-            <div id="team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Cards inseridos via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Localização -->
-    <section id="localizacao" class="py-24 bg-surface border-t border-white/5 relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-0 bg-card border border-white/5 rounded-sm shadow-2xl reveal overflow-hidden">
-                <div class="p-10 lg:p-16 flex flex-col justify-center bg-base relative">
-                    <span class="text-gold-400 text-xs tracking-widest uppercase mb-6 block font-bold">Visite-nos</span>
-                    <h2 class="text-3xl text-white mb-10 font-serif">Atinu (LG Odontologia)</h2>
-                    
-                    <div class="space-y-8 relative z-10">
-                        <div class="flex gap-5 group">
-                            <i data-lucide="map-pin" class="text-gold-400 w-5 h-5 mt-1"></i>
-                            <div>
-                                <p class="text-white text-lg font-serif">Rua Professor Toledo, 530</p>
-                                <p class="text-text-muted text-sm font-light">Centro — CEP 18035-110</p>
-                                <p class="text-text-muted text-sm font-light">Sorocaba, SP</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-5 group">
-                            <i data-lucide="phone" class="text-gold-400 w-5 h-5 mt-1"></i>
-                           <div>
-                               <p class="text-white text-lg font-serif">Contato</p>
-                               <p class="text-text-muted text-sm font-light">(15) 3233-8237</p>
-                               <p class="text-text-muted text-sm font-light">(15) 99871-4117 (WhatsApp)</p>
-                           </div>
-                       </div>
-                    </div>
-                </div>
-                <div class="relative h-[400px] lg:h-auto bg-[#1a1a1a] border-l border-white/5">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.9248459423985!2d-47.46467022379373!3d-23.50098955938564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5f532f1712a3d%3A0x6a053229b3506450!2sR.%20Prof.%20Toledo%2C%20530%20-%20Centro%2C%20Sorocaba%20-%20SP%2C%2018035-110!5e0!3m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-700 invert-[0.9]"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contato -->
-    <section id="contato" class="py-24 bg-card border-t border-white/5">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-serif mb-4">Agendamento Online</h2>
-                <p class="text-text-secondary text-sm">Preencha para receber atendimento via WhatsApp.</p>
-            </div>
-            <form onsubmit="submitGeneralForm(event)" class="space-y-4">
-                <div class="grid md:grid-cols-2 gap-4">
-                    <input type="text" id="g-name" placeholder="Nome Completo" class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
-                    <input type="text" id="g-phone" placeholder="WhatsApp" class="w-full bg-base border border-white/10 p-4 text-white focus:border-gold-400 outline-none rounded-sm">
-                </div>
-                <button class="w-full btn-gold py-4 uppercase text-xs tracking-widest mt-4">Solicitar Contato</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 text-center text-text-muted text-[10px] uppercase tracking-widest border-t border-white/5">
-        <p>© 2025 Clínica Atinu | Sorocaba, SP</p>
-    </footer>
-
-    <!-- MODAL DO PROFISSIONAL -->
-    <div id="prof-modal" class="fixed inset-0 z-[60] hidden opacity-0 transition-opacity duration-300">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('prof-modal')"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl px-4">
-            <div class="bg-[#0f0f0f] border border-white/10 shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row max-h-[90vh] relative transform transition-all duration-500 scale-95" id="prof-content">
-                <button onclick="closeModal('prof-modal')" class="absolute top-4 right-4 text-white hover:text-gold-400 z-10 p-2 bg-black/50 rounded-full"><i data-lucide="x"></i></button>
-                <div class="w-full md:w-5/12 h-64 md:h-auto relative">
-                    <img id="m-img" src="" class="absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
-                    <div class="absolute bottom-6 left-6">
-                        <span id="m-specialty" class="text-gold-400 text-[10px] uppercase tracking-widest font-bold"></span>
-                    </div>
-                </div>
-                <div class="w-full md:w-7/12 p-8 md:p-12 flex flex-col justify-center">
-                    <h3 id="m-name" class="text-3xl font-serif text-white mb-2"></h3>
-                    <p id="m-cro" class="text-xs text-text-muted uppercase tracking-wider mb-6"></p>
-                    <p id="m-bio" class="text-text-secondary font-light text-sm mb-8 leading-relaxed"></p>
-                    <a id="m-btn-whats" href="#" target="_blank" class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </a>
-                </div>
-            </div>
-        </div>
+      <section id="library-view" class="hidden-view">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8"><div><div class="text-xs uppercase tracking-[.2em] text-violet-300 font-bold mb-2">Seu acervo pessoal</div><h1 id="library-title" class="text-3xl md:text-4xl font-bold">Biblioteca</h1><p class="text-zinc-500 mt-2 text-sm">Todas as suas críticas, avaliações e conteúdos salvos.</p></div><button id="new-review" class="btn-primary flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Nova crítica</button></div>
+        <div class="panel p-4 mb-6 flex flex-col md:flex-row gap-3"><div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"></i><input id="search" class="field !pl-10" placeholder="Buscar pelo título ou conteúdo..."></div><select id="sort" class="field md:w-52"><option value="newest">Mais recentes</option><option value="oldest">Mais antigas</option><option value="rating">Melhor avaliadas</option><option value="title">Ordem alfabética</option></select></div>
+        <div id="library-stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-7"></div>
+        <div id="library-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="empty-state" class="hidden-view panel py-16 px-6 text-center"><div class="w-14 h-14 rounded-2xl bg-violet-400/10 text-violet-300 mx-auto flex items-center justify-center mb-4"><i data-lucide="library" class="w-7 h-7"></i></div><h3 class="font-semibold text-lg mb-2">Sua biblioteca está vazia</h3><p class="text-sm text-zinc-500 mb-5">Cadastre sua primeira crítica para começar seu acervo.</p><button class="btn-primary" onclick="showForm()">Cadastrar primeira crítica</button></div>
+      </section>
     </div>
+  </main>
+</div>
 
-    <!-- MODAL DE TRATAMENTO -->
-    <div id="treat-modal" class="fixed inset-0 z-[60] hidden opacity-0 transition-opacity duration-300">
-        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal('treat-modal')"></div>
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4">
-            <div class="bg-card border border-gold-400/20 shadow-[0_0_50px_rgba(212,175,55,0.1)] rounded-sm p-8 md:p-12 relative transform transition-all duration-500 scale-95" id="treat-content">
-                <button onclick="closeModal('treat-modal')" class="absolute top-4 right-4 text-text-muted hover:text-white transition"><i data-lucide="x"></i></button>
-                
-                <div class="mb-8">
-                    <span class="text-gold-400 text-xs uppercase tracking-[0.2em] font-bold block mb-2">Procedimento</span>
-                    <h3 id="t-title" class="text-3xl md:text-4xl font-serif text-white"></h3>
-                </div>
+<div id="detail-modal" class="hidden-view fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm p-3 md:p-8 overflow-y-auto">
+  <div class="max-w-4xl mx-auto my-5 panel overflow-hidden relative">
+    <button id="close-detail" class="absolute top-4 right-4 z-10 btn-quiet !p-2 bg-black/60"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div id="detail-content"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden-view"></div>
 
-                <div class="space-y-6 text-text-secondary font-light leading-relaxed">
-                    <div>
-                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-gold-400"></i> Como funciona</h4>
-                        <p id="t-desc" class="text-sm"></p>
-                    </div>
-                    <div>
-                        <h4 class="text-white font-medium mb-2 flex items-center gap-2"><i data-lucide="check-circle" class="w-4 h-4 text-gold-400"></i> Benefícios</h4>
-                        <ul id="t-benefits" class="text-sm space-y-2 list-disc pl-5 marker:text-gold-400"></ul>
-                    </div>
-                </div>
-
-                <div class="mt-10 pt-6 border-t border-white/10">
-                    <a id="t-btn-schedule" href="#contato" onclick="closeModal('treat-modal')" class="w-full btn-gold py-4 text-center text-xs uppercase tracking-widest block">
-                        Agendar Avaliação para este Procedimento
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        lucide.createIcons();
-
-        // ----------------------------------------------------
-        // DADOS REAIS DE TRATAMENTOS
-        // ----------------------------------------------------
-        const treatmentData = [
-            {
-                id: 1,
-                title: "Implantes Dentários",
-                icon: "anchor",
-                desc: "Substituição de dentes perdidos através de pinos de titânio integrados ao osso. Utilizamos técnica de cirurgia guiada por computador para maior precisão e pós-operatório confortável.",
-                benefits: [
-                    "Devolve a capacidade mastigatória total",
-                    "Preserva a estrutura óssea facial",
-                    "Estética natural e duradoura",
-                    "Sem necessidade de desgastar dentes vizinhos"
-                ]
-            },
-            {
-                id: 2,
-                title: "Lentes de Contato",
-                icon: "gem",
-                desc: "Lâminas ultrafinas de porcelana aplicadas sobre os dentes. O planejamento é 100% digital (DSD), permitindo prever o resultado estético antes de iniciar.",
-                benefits: [
-                    "Correção de cor, formato e tamanho",
-                    "Sorriso harmonioso e brilhante",
-                    "Alta resistência a manchas",
-                    "Procedimento minimamente invasivo"
-                ]
-            },
-            {
-                id: 3,
-                title: "Harmonização Facial",
-                icon: "smile",
-                desc: "Conjunto de procedimentos estéticos (toxina botulínica, preenchedores) que visam equilibrar as proporções do rosto e rejuvenescer a aparência de forma natural.",
-                benefits: [
-                    "Suavização de rugas e linhas de expressão",
-                    "Definição de contornos (mandíbula, queixo)",
-                    "Correção de sorriso gengival",
-                    "Aumento da autoestima"
-                ]
-            },
-            {
-                id: 4,
-                title: "Acupuntura",
-                icon: "flower",
-                desc: "Terapia milenar integrada ao tratamento odontológico. Atuamos no controle da ansiedade pré-consulta, dores na ATM (articulação), bruxismo e paralisias faciais.",
-                benefits: [
-                    "Redução significativa da ansiedade e medo",
-                    "Alívio natural da dor (analgesia)",
-                    "Relaxamento muscular profundo",
-                    "Equilíbrio energético do corpo"
-                ]
-            },
-            {
-                id: 5,
-                title: "Ronco e Apneia",
-                icon: "moon",
-                desc: "Tratamento com aparelhos intraorais específicos que reposicionam a mandíbula durante o sono, desobstruindo as vias aéreas e eliminando o ruído.",
-                benefits: [
-                    "Sono reparador e de qualidade",
-                    "Melhora na oxigenação e disposição",
-                    "Redução de riscos cardiovasculares",
-                    "Alternativa confortável ao CPAP (em casos leves/moderados)"
-                ]
-            },
-            {
-                id: 6,
-                title: "Clareamento a Laser",
-                icon: "sun",
-                desc: "Tecnologia de ponta para remover manchas e amarelamento. O laser potencializa a ação do gel clareador, reduzindo o tempo de tratamento e a sensibilidade.",
-                benefits: [
-                    "Resultados visíveis na primeira sessão",
-                    "Dentes mais brancos e joviais",
-                    "Seguro para o esmalte dentário",
-                    "Controle da sensibilidade"
-                ]
-            }
-        ];
-
-        // ----------------------------------------------------
-        // DADOS DOS PROFISSIONAIS (Incluso Dra. Isabela)
-        // ----------------------------------------------------
-        const teamData = [
-            {
-                id: 1,
-                name: "Dra. Isabela",
-                specialty: "Clínica Geral",
-                cro: "CRO-SP (Recém-Graduada)",
-                image: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=800&auto=format&fit=crop",
-                bio: "Nossa mais nova integrante, a Dra. Isabela traz para a Atinu a energia e a atualização técnica de quem acaba de se formar. Com dedicação total e um olhar cuidadoso, ela é responsável pelo atendimento clínico essencial: limpezas detalhadas, restaurações e check-ups preventivos. Seu foco é oferecer um atendimento leve, sem pressa e acolhedor, garantindo que o básico seja feito com excelência.",
-                whatsapp: "5515998714117"
-            },
-            {
-                id: 2,
-                name: "Dr. Eduardo Martins",
-                specialty: "Implantodontia & Reabilitação",
-                cro: "CRO-SP Especialista",
-                image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-                bio: "Diretor clínico com vasta experiência em reabilitações orais complexas e cirurgia guiada. Foca na devolução da função mastigatória com estética impecável, utilizando tecnologia de ponta.",
-                whatsapp: "5515998714117"
-            },
-            {
-                id: 3,
-                name: "Dra. Equipe Atinu",
-                specialty: "Harmonização & Estética",
-                cro: "Equipe Multidisciplinar",
-                image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-                bio: "Nossa equipe de estética é dedicada a criar sorrisos que combinam com sua personalidade, utilizando o que há de mais moderno em lentes de contato e harmonização orofacial.",
-                whatsapp: "5515998714117"
-            },
-            {
-                id: 4,
-                name: "Especialista em Acupuntura",
-                specialty: "Saúde Integrativa",
-                cro: "Terapeuta",
-                image: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop",
-                bio: "Responsável por integrar o bem-estar sistêmico ao tratamento odontológico, tratando dores orofaciais e ansiedade através da medicina tradicional chinesa.",
-                whatsapp: "5515998714117"
-            }
-        ];
-
-        // ----------------------------------------------------
-        // RENDERIZAÇÃO
-        // ----------------------------------------------------
-        
-        // 1. Grid de Tratamentos
-        const treatGrid = document.getElementById('treatments-grid');
-        treatmentData.forEach(item => {
-            const card = document.createElement('div');
-            card.className = "treatment-card bg-card p-8 rounded-sm cursor-pointer group relative overflow-hidden";
-            card.onclick = () => openTreatmentModal(item.id);
-            card.innerHTML = `
-                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition">
-                    <i data-lucide="${item.icon}" class="w-16 h-16 text-gold-400"></i>
-                </div>
-                <i data-lucide="${item.icon}" class="w-8 h-8 text-gold-400 mb-6"></i>
-                <h4 class="text-xl font-serif text-white mb-3 group-hover:text-gold-light transition">${item.title}</h4>
-                <p class="text-text-secondary text-xs font-light leading-relaxed mb-6 line-clamp-3">${item.desc}</p>
-                <span class="text-[10px] text-gold-400 uppercase tracking-widest border-b border-gold-400/30 pb-1">Saiba Mais</span>
-            `;
-            treatGrid.appendChild(card);
-        });
-
-        // 2. Grid de Profissionais
-        const teamGrid = document.getElementById('team-grid');
-        teamData.forEach(pro => {
-            const card = document.createElement('div');
-            card.className = "pro-card bg-card rounded-sm overflow-hidden relative group cursor-pointer h-[400px]";
-            card.onclick = () => openProfModal(pro.id);
-            card.innerHTML = `
-                <div class="h-full w-full relative overflow-hidden">
-                    <img src="${pro.image}" class="pro-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 w-full p-6 translate-y-2 group-hover:translate-y-0 transition duration-500">
-                        <p class="text-gold-400 text-[10px] uppercase tracking-widest font-bold mb-1">${pro.specialty}</p>
-                        <h3 class="text-2xl font-serif text-white group-hover:text-gold-light transition">${pro.name}</h3>
-                        <div class="h-[1px] w-0 bg-gold-400 mt-4 group-hover:w-full transition-all duration-700"></div>
-                        <p class="text-[10px] text-gray-400 mt-4 opacity-0 group-hover:opacity-100 transition delay-100 uppercase tracking-wider flex items-center gap-2">
-                            Ver Perfil <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                        </p>
-                    </div>
-                </div>
-            `;
-            teamGrid.appendChild(card);
-        });
-
-        // ----------------------------------------------------
-        // MODAIS
-        // ----------------------------------------------------
-        
-        // Modal Profissional
-        function openProfModal(id) {
-            const pro = teamData.find(p => p.id === id);
-            if (!pro) return;
-            document.getElementById('m-img').src = pro.image;
-            document.getElementById('m-name').innerText = pro.name;
-            document.getElementById('m-specialty').innerText = pro.specialty;
-            document.getElementById('m-cro').innerText = pro.cro;
-            document.getElementById('m-bio').innerText = pro.bio;
-            const msg = `Olá, gostaria de agendar com ${pro.name}.`;
-            document.getElementById('m-btn-whats').href = `https://wa.me/${pro.whatsapp}?text=${encodeURIComponent(msg)}`;
-            openModal('prof-modal', 'prof-content');
-        }
-
-        // Modal Tratamento
-        function openTreatmentModal(id) {
-            const t = treatmentData.find(d => d.id === id);
-            if (!t) return;
-            document.getElementById('t-title').innerText = t.title;
-            document.getElementById('t-desc').innerText = t.desc;
-            
-            const ul = document.getElementById('t-benefits');
-            ul.innerHTML = '';
-            t.benefits.forEach(b => {
-                const li = document.createElement('li');
-                li.innerText = b;
-                ul.appendChild(li);
-            });
-            
-            openModal('treat-modal', 'treat-content');
-        }
-
-        // Funções Genéricas de Modal
-        function openModal(modalId, contentId) {
-            const modal = document.getElementById(modalId);
-            const content = document.getElementById(contentId);
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modal.classList.remove('opacity-0');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(modalId) {
-            const modal = document.getElementById(modalId);
-            const content = modal.querySelector('div[id$="-content"]'); // Tenta achar o container interno
-            
-            modal.classList.add('opacity-0');
-            if(content) {
-                content.classList.remove('scale-100');
-                content.classList.add('scale-95');
-            }
-            
-            setTimeout(() => {
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }, 300);
-        }
-
-        // Formulário
-        function submitGeneralForm(e) {
-            e.preventDefault();
-            const name = document.getElementById('g-name').value;
-            const phone = document.getElementById('g-phone').value;
-            const text = `*Site Atinu - Contato*\nNome: ${name}\nTelefone: ${phone}`;
-            window.open(`https://wa.me/5515998714117?text=${encodeURIComponent(text)}`, '_blank');
-        }
-
-        // Reveal Animation
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        
-        setTimeout(() => lucide.createIcons(), 100);
-
-    </script>
+<script>
+  const STORAGE_KEY='frame-reviews-v1';
+  let reviews=loadReviews(), currentRating=0, activeCategory=null;
+  const $=id=>document.getElementById(id);
+  function loadReviews(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return []}}
+  function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(reviews));updateCount()}
+  function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function safeUrl(s=''){try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(e){return ''}}
+  function videoId(url=''){try{const u=new URL(url);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1).split('/')[0];if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');if(u.pathname.startsWith('/embed/'))return u.pathname.split('/')[2];if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2]}return ''}catch(e){return ''}}
+  function embedUrl(url){const id=videoId(url);return id?'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id):''}
+  const ratingWords={1:'Não gostei',2:'Regular',3:'Bom',4:'Muito bom',5:'Excelente'};
+  function drawStars(){ $('rating-stars').innerHTML='';for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.className='star'+(i<=currentRating?' on':'');b.innerHTML='<i data-lucide="star" class="w-8 h-8"></i>';b.setAttribute('aria-label',i+' estrelas');b.setAttribute('aria-checked',i===currentRating?'true':'false');b.onclick=()=>setRating(i);$('rating-stars').appendChild(b)}$('rating-label').textContent=currentRating?currentRating+'/5 — '+ratingWords[currentRating]:'Selecione de 1 a 5';lucide.createIcons()}
+  function setRating(n){currentRating=n;$('rating').value=n;drawStars()}
+  function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden-view');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').classList.add('hidden-view'),2600)}
+  function updateCount(){$('total-count').textContent=reviews.length}
+  function showForm(){activeCategory=null;$('form-view').classList.remove('hidden-view');$('library-view').classList.add('hidden-view');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='form'));$('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+  function showLibrary(category=null){activeCategory=category;$('form-view').classList.add('hidden-view');$('library-view').classList.remove('hidden-view');$('library-title').textContent=category||'Biblioteca';document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='library'&&!category||b.dataset.category===category));$('sidebar').classList.remove('open');renderLibrary();window.scrollTo({top:0,behavior:'smooth'})}
+  function resetForm(){ $('review-form').reset();$('edit-id').value='';$('save-label').textContent='Salvar crítica';setRating(0);$('char-count').textContent='0 / 8000';$('video-preview').classList.add('hidden-view');$('preview-frame').src='';}
+  function editReview(id){const r=reviews.find(x=>x.id===id);if(!r)return;showForm();$('edit-id').value=r.id;$('title').value=r.title;$('category').value=r.category;$('year').value=r.year||'';$('synopsis').value=r.synopsis||'';$('poster').value=r.poster||'';$('youtube').value=r.youtube||'';$('critique').value=r.critique;setRating(r.rating);$('save-label').textContent='Atualizar crítica';$('char-count').textContent=r.critique.length+' / 8000';previewVideo();window.scrollTo({top:0,behavior:'smooth'})}
+  function deleteReview(id){if(!confirm('Tem certeza de que deseja excluir esta crítica?'))return;reviews=reviews.filter(r=>r.id!==id);persist();closeDetail();renderLibrary();toast('Crítica excluída.')}
+  function previewVideo(){const src=embedUrl($('youtube').value.trim());if(src){$('preview-frame').src=src;$('video-preview').classList.remove('hidden-view')}else{$('preview-frame').src='';$('video-preview').classList.add('hidden-view')}}
+  function renderLibrary(){
+    const query=$('search').value.toLowerCase().trim(),sort=$('sort').value;
+    let list=reviews.filter(r=>(!activeCategory||r.category===activeCategory)&&(!query||(r.title+' '+r.synopsis+' '+r.critique).toLowerCase().includes(query)));
+    if(sort==='newest')list.sort((a,b)=>b.createdAt-a.createdAt);if(sort==='oldest')list.sort((a,b)=>a.createdAt-b.createdAt);if(sort==='rating')list.sort((a,b)=>b.rating-a.rating);if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'pt-BR'));
+    const counts=['Filmes','Séries','Jogos','Notícias'].map(c=>({name:c,n:reviews.filter(r=>r.category===c).length}));
+    $('library-stats').innerHTML=counts.map(c=>'<div class="panel p-4"><div class="text-xs text-zinc-500">'+c.name+'</div><div class="text-2xl font-bold mt-1">'+c.n+'</div></div>').join('');
+    $('library-grid').innerHTML=list.map(r=>{
+      const img=safeUrl(r.poster),cat=esc(r.category),stars='★'.repeat(r.rating)+'<span class="text-zinc-700">'+'★'.repeat(5-r.rating)+'</span>';
+      return '<article class="card-item cursor-pointer" data-open="'+esc(r.id)+'"><div class="poster relative">'+(img?'<img src="'+esc(img)+'" alt="Capa de '+esc(r.title)+'" loading="lazy" onerror="this.parentElement.innerHTML=\'<div class=\\\'h-full flex items-center justify-center text-zinc-600\\\'><i data-lucide=\\\'image\\\'></i></div>\'">':'<div class="h-full flex items-center justify-center text-zinc-700"><i data-lucide="clapperboard" class="w-10 h-10"></i></div>')+'<span class="absolute top-3 left-3 tag">'+cat+'</span></div><div class="p-4"><h3 class="font-semibold leading-snug truncate">'+esc(r.title)+'</h3><div class="flex items-center justify-between mt-2"><span class="text-amber-400 text-sm">'+stars+'</span><span class="text-xs text-zinc-500">'+r.rating+'/5</span></div><p class="text-xs text-zinc-500 mt-3 line-clamp-2">'+esc(r.synopsis||r.critique)+'</p><div class="text-[10px] text-zinc-600 mt-4">'+new Date(r.createdAt).toLocaleDateString('pt-BR')+'</div></div></article>'
+    }).join('');
+    $('empty-state').classList.toggle('hidden-view',list.length>0);
+    $('library-grid').classList.toggle('hidden-view',list.length===0);
+    document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.open)));
+    lucide.createIcons();
+  }
+  function openDetail(id){const r=reviews.find(x=>x.id===id);if(!r)return;const img=safeUrl(r.poster),video=embedUrl(r.youtube||'');
+    $('detail-content').innerHTML='<div class="grid md:grid-cols-[240px_1fr]"><div class="poster max-h-[390px] md:max-h-none">'+(img?'<img src="'+esc(img)+'" alt="Capa de '+esc(r.title)+'">':'<div class="h-full min-h-[260px] flex items-center justify-center text-zinc-700"><i data-lucide="clapperboard" class="w-12 h-12"></i></div>')+'</div><div class="p-6 md:p-8"><div class="flex gap-2 items-center mb-3"><span class="tag">'+esc(r.category)+'</span>'+(r.year?'<span class="text-xs text-zinc-500">'+esc(r.year)+'</span>':'')+'</div><h2 class="text-3xl font-bold mb-3">'+esc(r.title)+'</h2><div class="text-amber-400 text-xl mb-5">'+'★'.repeat(r.rating)+'<span class="text-zinc-700">'+'★'.repeat(5-r.rating)+'</span><span class="text-sm text-zinc-400 ml-2">'+r.rating+'/5</span></div>'+(r.synopsis?'<h3 class="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-2">Sinopse</h3><p class="text-sm text-zinc-300 leading-relaxed mb-6">'+esc(r.synopsis)+'</p>':'')+'<h3 class="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-2">Minha crítica</h3><p class="text-sm text-zinc-300 leading-relaxed whitespace-pre-wrap">'+esc(r.critique)+'</p><div class="text-[10px] text-zinc-600 mt-6">Registrado em '+new Date(r.createdAt).toLocaleDateString('pt-BR')+'</div></div></div>'+(video?'<div class="px-6 md:px-8 pb-6"><h3 class="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-3">Trailer / vídeo</h3><div class="video-wrap"><iframe src="'+video+'" title="Trailer de '+esc(r.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>':'')+'<div class="px-6 md:px-8 pb-7 flex flex-wrap gap-3 justify-end border-t border-white/5 pt-5"><button class="btn-quiet" id="delete-detail">Excluir</button><button class="btn-primary" id="edit-detail">Editar crítica</button></div>';
+    $('detail-modal').classList.remove('hidden-view');$('edit-detail').onclick=()=>{closeDetail();editReview(id)};$('delete-detail').onclick=()=>deleteReview(id);lucide.createIcons();
+  }
+  function closeDetail(){$('detail-modal').classList.add('hidden-view');$('detail-content').innerHTML=''}
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>b.dataset.view==='form'?showForm():showLibrary()));
+  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>showLibrary(b.dataset.category)));
+  $('review-form').addEventListener('submit',e=>{e.preventDefault();if(!currentRating){toast('Escolha uma nota de 1 a 5 estrelas.');return}
+    const oldId=$('edit-id').value,old=reviews.find(r=>r.id===oldId);
+    const item={id:oldId||crypto.randomUUID(),title:$('title').value.trim(),category:$('category').value,year:$('year').value,synopsis:$('synopsis').value.trim(),poster:safeUrl($('poster').value.trim()),youtube:embedUrl($('youtube').value.trim())?$('youtube').value.trim():'',rating:currentRating,critique:$('critique').value.trim(),createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()};
+    if(oldId){reviews=reviews.map(r=>r.id===oldId?item:r);toast('Crítica atualizada com sucesso.')}else{reviews.unshift(item);toast('Crítica salva na biblioteca!')}
+    persist();resetForm();showLibrary();
+  });
+  $('youtube').addEventListener('input',previewVideo);
+  $('critique').addEventListener('input',()=>$('char-count').textContent=$('critique').value.length+' / 8000');
+  $('clear-form').addEventListener('click',()=>{if(confirm('Limpar os campos do formulário?'))resetForm()});
+  $('new-review').addEventListener('click',()=>{resetForm();showForm()});
+  $('search').addEventListener('input',renderLibrary);$('sort').addEventListener('change',renderLibrary);
+  $('close-detail').addEventListener('click',closeDetail);$('detail-modal').addEventListener('click',e=>{if(e.target===$('detail-modal'))closeDetail()});
+  $('menu-toggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
+  drawStars();updateCount();lucide.createIcons();
+</script>
 </body>
 </html>
